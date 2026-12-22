@@ -45,7 +45,7 @@ export class Escena {
     this.sol = new T.DirectionalLight(noche ? "#9fc3ff" : "#fff1dc", noche ? 0.9 : 2.6);
     this.sol.position.set(7, 11, 8);
     this.sol.castShadow = sombras;
-    this.sol.shadow.mapSize.set(1024, 1024);
+    { const n = matchMedia("(pointer: coarse)").matches ? 1024 : 2048; this.sol.shadow.mapSize.set(n, n); }
     this.sol.shadow.radius = 6;
     this.sol.shadow.bias = -0.0004;
     this.sol.shadow.normalBias = 0.035;

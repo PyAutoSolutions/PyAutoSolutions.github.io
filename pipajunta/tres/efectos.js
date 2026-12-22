@@ -17,10 +17,12 @@ export class Efectos {
     this.baja = m({ t: null, px: new T.Vector2() }, "uniform sampler2D t; uniform vec2 px; void main() { vec4 c = texture2D(t, v) * 4.; for (int i = 0; i < 4; i++) { vec2 s = vec2(i & 1, i >> 1) * 2. - 1.; c += texture2D(t, v + s * px * 1.5) * 2. + texture2D(t, v + vec2(s.x * (i < 2 ? 3. : 0.), s.x * (i < 2 ? 0. : 3.)) * px); } gl_FragColor = c / 16.; }");
     // Rayos de sol entre casas y árboles.
     this.rayo = m({ z: null, sol: new T.Vector3(), tinte: new T.Color() }, "uniform sampler2D z; uniform vec3 sol, tinte; void main() { vec2 d = (sol.xy - v) / 20.; float a = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), s = 0.; for (int i = 0; i < 20; i++) { vec2 q = v + d * (float(i) + a); if (q.y < 1.02 && q.y > 0. && q.x > 0. && q.x < 1.) s += step(.99999, texture2D(z, q).r) * exp(-dot(q - sol.xy, q - sol.xy) * 7.); } gl_FragColor = vec4(tinte * s / 20. * sol.z, 1.); }");
-    this.fin = m({ t: null, z: null, a: null, b1: null, b2: null, b3: null, ry: null, px: new T.Vector2(), fuerza: 0.5, vivo: 1.14 }, `uniform sampler2D t, z, a, b1, b2, b3, ry; uniform vec2 px; uniform float fuerza, vivo;
-      void main() { vec3 c = texture2D(t, v).rgb; float ao = 0.; for (int i = 0; i < 4; i++) ao += texture2D(a, v + (vec2(i & 1, i >> 1) * 2. - 1.) * px).r * .25; bool ci = texture2D(z, v).r > .99999;
-        vec3 br = texture2D(b1, v).rgb * .4 + texture2D(b2, v).rgb * .35 + texture2D(b3, v).rgb * .35, l = texture2D(ry, v).rgb; vec3 s = c; c = toneMapping(c * mix(vec3(ao), vec3(1.), dot(c, vec3(.15))) + br * fuerza + l); if (ci) c = 1. - (1. - clamp(s, 0., 1.)) * (1. - min(br * fuerza * .5 + l * .8, 1.));
-        float y = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(y), c, vivo); c = mix(c, c * c * (3. - 2. * c), .16); vec2 k = v - .5; c *= 1. - dot(k, k) * .34; gl_FragColor = linearToOutputTexel(vec4(c, 1.)); }`); this.fin.toneMapped = true;
+    this.fin = m({ t: null, z: null, a: null, b1: null, b2: null, b3: null, ry: null, px: new T.Vector2(), fuerza: 0.5, vivo: 1.3 }, `uniform sampler2D t, z, a, b1, b2, b3, ry; uniform vec2 px; uniform float fuerza, vivo;
+      void main() { vec3 c = texture2D(t, v).rgb; float ao = 0.; for (int i = 0; i < 9; i++) ao += texture2D(a, v + (vec2(i % 3, i / 3) - 1.) * 1.34 * px).r / 9.; bool ci = texture2D(z, v).r > .99999;
+        vec3 br = texture2D(b1, v).rgb * .4 + texture2D(b2, v).rgb * .35 + texture2D(b3, v).rgb * .35, l = texture2D(ry, v).rgb; vec3 s = c; c = toneMapping((c * mix(vec3(ao), vec3(1.), dot(c, vec3(.15))) + br * fuerza + l) * 1.6); if (ci) c = 1. - (1. - clamp(s, 0., 1.)) * (1. - min(br * fuerza * .5 + l * .8, 1.));
+        float y = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(y), c, vivo); c = clamp(c, 0., 1.); c = mix(c, c * c * (3. - 2. * c), .55); vec2 k = v - .5; c *= 1. - dot(k, k) * .34; gl_FragColor = linearToOutputTexel(vec4(c, 1.)); }`); this.fin.toneMapped = true;
+    this.antes = r.toneMapping; r.toneMapping = 6; // AgX: el paso de luz a color que usan las cámaras de cine; no quema los blancos
+   
     this.sol = new T.Vector3(); this.medir();
   }
   medir() {
@@ -28,7 +30,7 @@ export class Efectos {
     this.r = { s: new T.WebGLRenderTarget(w, a, { ...l, depthBuffer: true, samples: 4, depthTexture: new T.DepthTexture(w, a, T.UnsignedIntType) }), a: d(1), b0: d(1), b1: d(2), b2: d(3), b3: d(4), ry: d(2) };
   }
   soltar() { for (const k in this.r ?? {}) { this.r[k].depthTexture?.dispose(); this.r[k].dispose(); } this.r = null; }
-  quitar() { this.soltar(); for (const k of ["ao", "claro", "baja", "rayo", "fin"]) this[k].dispose(); }
+  quitar() { this.e.r.toneMapping = this.antes; this.soltar(); for (const k of ["ao", "claro", "baja", "rayo", "fin"]) this[k].dispose(); }
   paso(mat, a) { this.p.material = mat; this.e.r.setRenderTarget(a); this.e.r.render(this.q, this.o); }
   dibujar() {
     this.medir(); const { e, r: R } = this, { r, s, c, sol } = e, px = (t) => [1 / t.width, 1 / t.height]; r.setRenderTarget(R.s); r.clear(); r.render(s, c); const auto = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
