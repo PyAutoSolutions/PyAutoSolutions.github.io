@@ -7,6 +7,7 @@ import { animarTarjetas, llover, transicion } from "./vivo.js";
 import { PAGINAS } from "./narrador.js";
 import { desplazar, soltar } from "./desplazar.js";
 import { callarNarrador, narrar } from "./voces.js";
+import { cierreDe } from "./escenas.js";
 
 export const app = { info: null, estado: null, desfase: 0, vista: null, sinRed: false };
 
@@ -209,6 +210,7 @@ export async function mostrar(enfocar = true) {
   document.title = ruta.titulo ? `${ruta.titulo} | PipaJunta` : "PipaJunta: una pipa, varias casas, cada quien paga sus litros";
   if (enfocar) await transicion(() => main.replaceChildren(app.vista.el)); else main.replaceChildren(app.vista.el);
   if (este !== turno) return;
+  const cierre = cierreDe(lugar.ruta); if (cierre) main.append(cierre);
   app.vista.montar?.();
   escuchar(main);
   if (app.estado) app.vista.pintar?.(app.estado);

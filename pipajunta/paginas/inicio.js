@@ -9,6 +9,7 @@ import { repartir } from "../cuentas.js";
 import { Ola } from "../ola.js";
 import { contar } from "../movimiento.js";
 import { presentar } from "../presentacion.js";
+import { acerca, cinta, flotan, gotaViva, picado, telon, travesia, vecindario } from "../escenas.js";
 
 const foto = (n) => new URL(`../fotos/${n}.webp`, import.meta.url).href;
 const conFoto = (n, titulo, texto, href, accion) => h("li", { class: "con-foto" }, h("div", { class: "marco-foto" }, h("img", { src: foto(n), alt: "", loading: "lazy", decoding: "async", width: "1300", height: "950" })), h("h3", {}, titulo), h("p", {}, texto), enlace(accion, href, "chico"));
@@ -115,12 +116,12 @@ class Recorrido3D {
 }
 
 export function inicio() {
-  const calle = new Calle(), recorrido = new Recorrido3D(), ola = new Ola(), ola2 = new Ola({ alto: 130 });
+  const calle = new Calle(), recorrido = new Recorrido3D(), ola = new Ola(), ola2 = new Ola({ alto: 130 }), gente = vecindario();
   const fondo = h("div", { class: "fondo-heroe", "aria-hidden": "true" }), cifra = (n, f, t) => { const b = h("strong"); contar(b, n, f); return h("div", {}, b, h("span", {}, t)); };
   const alBajar = () => { if (!quieto()) fondo.style.transform = `translate3d(0, ${Math.min(scrollY * 0.28, 260)}px, 0) scale(${1.02 + Math.min(scrollY / 9000, 0.08)})`; };
   return {
     el: h("div", { class: "inicio" },
-      h("div", { class: "heroe" }, fondo,
+      h("div", { class: "heroe" }, fondo, picado(),
         h("div", { class: "ancho portada" },
           h("h1", {}, "Una pipa, varias casas, cada quien paga sus litros"),
           h("div", { class: "entrada-inicio" },
@@ -129,6 +130,7 @@ export function inicio() {
               boton("Probar la demo", async () => { mostrarGuia(); await nuevaDemo(); await ir("/viaje"); }, "principal"),
               enlace("Pedir agua", "/pedir"), boton("Ver la presentación", () => { presentar(); }, "fantasma", icono("empezar"))))), ola.el),
       h("div", { class: "cifras-portada ancho" }, cifra(80, (n) => `${Math.round(n)}%`, "menos paga la casa 1 al compartir la pipa del ejemplo"), cifra(29.7, (n) => `${n.toFixed(1)} km`, "menos de recorrido en el día de ejemplo"), cifra(0, () => "$0", "junta o guarda PipaJunta: el pago va directo al pipero")),
+      cinta(),
       h("section", { class: "expande", "aria-label": "La colonia desde arriba" },
         h("div", { class: "expande-pin" },
           h("div", { class: "expande-foto" }, h("img", { src: foto("noche"), alt: "La pipa llega de noche a una calle de casas de colores", loading: "lazy", decoding: "async", width: "1600", height: "1000" })),
@@ -145,10 +147,12 @@ export function inicio() {
           h("p", {}, "En la Gustavo A. Madero ya se juntaban para pagar pipas de 10,000 litros, que costaban de $1,400 a $2,200. ",
             h("a", { href: "https://www.jornada.com.mx/2024/01/29/capital/031n2cap", target: "_blank", rel: "noopener" }, "La Jornada, enero de 2024")),
           h("p", {}, "Lo difícil es juntar los pedidos, hacer las cuentas y cobrarle a cada quien. De eso se encarga PipaJunta."))),
-      h("section", { class: "ancho galeria" }, h("h2", {}, "De tu tinaco a la puerta"), h("ul", { class: "fotos" },
+      travesia(VECINOS, CAPACIDAD, PRECIO),
+      h("section", { class: "ancho galeria" }, flotan(["o-garrafon", "uno", 1.1, 12], ["gota", "dos", 0.6]), h("h2", {}, "De tu tinaco a la puerta"), h("ul", { class: "fotos" },
         conFoto("tinaco", "Sabe cuánta agua te queda", "Mueve el nivel de tu tinaco en 3D y te dice qué día conviene pedir.", "/medir", "Medir mi tinaco"),
         conFoto("manguera", "Mira la pipa por dentro", "Gírala, acércate a la válvula y ve la parte de cada casa.", "/gemelo", "Abrir el gemelo digital"),
         conFoto("celular", "Paga y se abre la descarga", "La pantalla cambia sola cuando llega la confirmación.", "/como-funciona", "Ver cómo funciona"))),
+      acerca(),
       h("div", { class: "franja" }, h("div", { class: "ancho dos-col" },
         puede("Si necesitas agua", [
           ["tinaco", "Revisa cuánta te queda", "Con el nivel de tu tinaco sabes cuándo pedir.", "/medir"],
@@ -162,12 +166,14 @@ export function inicio() {
           ["alerta", "Avisa si vas tarde", "Se mueven las horas de todas las casas.", "/pipero"],
           ["pipa", "Pasa tus casas a otra pipa", "Si la tuya se descompone, se les busca lugar en otra.", "/pipero"],
           ["grafica", "Descarga el corte del día", "Cada parada con su folio, listo para Excel.", "/pipero"]]))),
+      gotaViva(),
       h("div", { class: "franja-cuentas" }, h("div", { class: "ancho dos-col" },
         h("section", {}, h("h2", {}, "¿Ya van a pedir una pipa? Haz la cuenta aquí"),
           h("p", { class: "entrada" }, "Pon cuánto cuesta y cuántos litros quiere cada quien. Sale exacta al centavo y se manda por WhatsApp. Sirve con pipas de verdad, gratis y sin registrarte."),
           h("div", { class: "botones" }, enlace("Hacer la cuenta", "/repartir", "tinta", icono("cuentas")), enlace("Hacer un cartel", "/cartel", "", icono("cartel")))),
         mensajeDeEjemplo())),
-      h("section", { class: "ancho galeria" }, h("h2", {}, "Juega con la pipa"), h("p", { class: "entrada" }, "Tres simuladores con física real."), h("ul", { class: "fotos" },
+      gente,
+      h("section", { class: "ancho galeria" }, flotan(["o-pelota", "uno", 1.2, 90], ["o-barco", "dos", 0.7, 10]), h("h2", {}, "Juega con la pipa"), h("p", { class: "entrada" }, "Tres simuladores con física real."), h("ul", { class: "fotos" },
         conFoto("manejar", "Maneja la pipa", "Una colonia viva: los vecinos te hablan según cómo manejas.", "/manejar", "Manejar"),
         conFoto("candado", "Laboratorio de agua", "24 experimentos con agua que mueves con el dedo.", "/agua", "Entrar al laboratorio"),
         conFoto("manguera", "Conecta la manguera", "Jálala hasta el tinaco y abre la válvula.", "/manguera", "Conectarla"))),
@@ -176,8 +182,9 @@ export function inicio() {
         h("ul", { class: "pruebas" },
           prueba("aerea", "Inventa otra colonia", "Pon casas y pipas donde quieras. El reparto se calcula en ese momento.", "/laboratorio"),
           prueba("ruta", "Gánale a la ruta", "Ordena las casas a tu modo y compara tus kilómetros con los del optimizador.", "/reto"),
-          prueba("candado", "Intenta hacer trampa", "Trata de descargar sin pagar o de falsificar un aviso, y mira qué contesta el servidor.", "/trampas")))),
+          prueba("candado", "Intenta hacer trampa", "Trata de descargar sin pagar o de falsificar un aviso, y mira qué contesta el servidor.", "/trampas"))),
+      telon([boton("Probar la demo", async () => { mostrarGuia(); await nuevaDemo(); await ir("/viaje"); }, "principal"), enlace("Pedir agua", "/pedir")])),
     montar() { addEventListener("scroll", alBajar, { passive: true }); recorrido.montar(); const v = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.disconnect(); calle.llenar(); } }, { threshold: 0.1 }); v.observe(calle.el); },
-    quitar() { removeEventListener("scroll", alBajar); recorrido.quitar(); ola.quitar(); ola2.quitar(); },
+    quitar() { removeEventListener("scroll", alBajar); recorrido.quitar(); gente.calla(); ola.quitar(); ola2.quitar(); },
   };
 }

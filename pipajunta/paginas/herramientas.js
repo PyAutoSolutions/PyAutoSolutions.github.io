@@ -19,7 +19,7 @@ export const GRUPOS = [
   ["Para operar el día", [
     ["/gemelo", "cubo", "Gemelo digital", "La pipa de tu demo en 3D y en vivo."],
     ["/mando", "pantalla", "Centro de mando", "Mapa en 3D, llegadas y alertas en una sola pantalla."],
-    ["/asistente", "robot", "Pregúntale a tu demo", "¿A qué hora llega la casa 4? Contesta con tus datos."]]],
+    ["/asistente", "microfono", "Pregúntale a tu demo", "¿A qué hora llega la casa 4? Contesta con tus datos."]]],
   ["Para planear", [
     ["/riesgo", "alerta", "Riesgo del día", "Qué tan probable es que todos reciban a tiempo."],
     ["/semana", "calendario", "Calendario de pipas", "Junta los pedidos de cuatro semanas."],
