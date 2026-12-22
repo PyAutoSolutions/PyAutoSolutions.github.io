@@ -356,3 +356,4 @@ input[type=range]::-webkit-slider-thumb { transition: transform .18s cubic-bezie
 .expande-texto { position: absolute; left: 0; right: 0; bottom: clamp(2rem, 9vh, 6rem); z-index: 1; display: grid; gap: 1rem; justify-items: start; }
 .expande-texto h2 { color: #fff; font-size: clamp(2rem, 1.4rem + 3vw, 4rem); max-width: 16ch; text-shadow: 0 2px 20px rgb(0 0 0 / .45); margin: 0; }
 .expande-texto p { max-width: 36rem; font-size: 1.125rem; color: rgb(255 255 255 / .94); margin: 0; text-shadow: 0 1px 10px rgb(0 0 0 / .5); }
+.heroe .escuchar { color: #fff; background: rgb(3 40 66 / .45); }
