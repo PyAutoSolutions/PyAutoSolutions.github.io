@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PipaJunta: una pipa, varias casas, cada quien paga sus litros</title>
+<meta name="description" content="Junta a tus vecinos para compartir una pipa de agua. Cada casa paga solo sus litros, con CoDi, directo al pipero.">
+<meta name="theme-color" content="#10262E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="PipaJunta">
+<meta property="og:description" content="Una pipa, varias casas, cada quien paga sus litros.">
+<meta property="og:image" content="https://pyautosolutions.github.io/pipajunta/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preload" href="vendor/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="elegante.css">
+<link rel="modulepreload" href="ajustes.js">
+<link rel="modulepreload" href="aparato.js">
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="buscador.js">
+<link rel="modulepreload" href="casa.js">
+<link rel="modulepreload" href="cuentas.js">
+<link rel="modulepreload" href="deposito.js">
+<link rel="modulepreload" href="desplazar.js">
+<link rel="modulepreload" href="dia.js">
+<link rel="modulepreload" href="dictado.js">
+<link rel="modulepreload" href="entender.js">
+<link rel="modulepreload" href="formulario.js">
+<link rel="modulepreload" href="graficas.js">
+<link rel="modulepreload" href="guia.js">
+<link rel="modulepreload" href="iconos.js">
+<link rel="modulepreload" href="instalar.js">
+<link rel="modulepreload" href="invitar.js">
+<link rel="modulepreload" href="mapa.js">
+<link rel="modulepreload" href="mapas.js">
+<link rel="modulepreload" href="movimiento.js">
+<link rel="modulepreload" href="narrador.js">
+<link rel="modulepreload" href="nucleo.js">
+<link rel="modulepreload" href="ola.js">
+<link rel="modulepreload" href="optimizador.js">
+<link rel="modulepreload" href="paginas/cobro.js">
+<link rel="modulepreload" href="paginas/herramientas.js">
+<link rel="modulepreload" href="paginas/inicio.js">
+<link rel="modulepreload" href="paginas/laboratorio.js">
+<link rel="modulepreload" href="paginas/pedir.js">
+<link rel="modulepreload" href="paginas/pipero.js">
+<link rel="modulepreload" href="paginas/recibo.js">
+<link rel="modulepreload" href="paginas/resumen.js">
+<link rel="modulepreload" href="paginas/seguimiento.js">
+<link rel="modulepreload" href="paginas/textos.js">
+<link rel="modulepreload" href="paginas/viajes.js">
+<link rel="modulepreload" href="paisaje.js">
+<link rel="modulepreload" href="pantalla.js">
+<link rel="modulepreload" href="piezas.js">
+<link rel="modulepreload" href="pipa.js">
+<link rel="modulepreload" href="presentacion.js">
+<link rel="modulepreload" href="qr.js">
+<link rel="modulepreload" href="servidor.js">
+<link rel="modulepreload" href="sonido.js">
+<link rel="modulepreload" href="tres/base.js">
+<link rel="modulepreload" href="tres/conexion.js">
+<link rel="modulepreload" href="tres/dinero.js">
+<link rel="modulepreload" href="tres/liquido.js">
+<link rel="modulepreload" href="tres/toca.js">
+<link rel="modulepreload" href="util.js">
+<link rel="modulepreload" href="vivo.js">
+<link rel="modulepreload" href="voces.js">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="/"><img src="logo.webp" alt="" width="46" height="46">PipaJunta</a>
+  <nav class="arriba-nav" aria-label="Principal" data-nav>
+    <a href="/viaje">Viajes</a><a href="/pedir">Pedir agua</a><a href="/pipero">Pipero</a><a href="/resumen">Resumen</a><a href="/estudio">Estudio</a><a href="/herramientas">Herramientas</a><a href="/como-funciona">Cómo funciona</a>
+  </nav>
+  <button type="button" class="engrane" id="buscar" aria-label="Buscar"><span class="icono" data-icono="lupa"></span></button>
+  <button type="button" class="engrane" data-ajustes aria-label="Ajustes"><span class="icono" data-icono="ajustes"></span></button>
+</header>
+<div id="sin-red" class="sin-red" role="status" hidden>Sin conexión. Ves lo último que se guardó en este aparato.</div>
+<main id="contenido" tabindex="-1"><p class="ancho cargando">Cargando…</p></main>
+<footer class="pie">
+  <div>
+    <p><strong>Datos ficticios. Esta versión corre en tu aparato y no hace cobros.</strong></p>
+    <p>PipaJunta no vende ni entrega agua en esta demo.</p>
+  </div>
+  <nav aria-label="Más de PipaJunta"><a href="/herramientas">Herramientas</a><a href="/como-funciona">Cómo funciona</a><a href="/verificar">Comprobar un recibo</a><a href="/estado">Estado del servicio</a><a href="/privacidad">Aviso de privacidad</a></nav>
+</footer>
+<nav class="abajo" aria-label="Secciones" data-nav>
+  <a href="/viaje"><span class="icono" data-icono="ruta"></span>Viajes</a>
+  <a href="/pedir"><span class="icono" data-icono="gota"></span>Pedir</a>
+  <a href="/pipero"><span class="icono" data-icono="pipa"></span>Pipero</a>
+  <a href="/resumen"><span class="icono" data-icono="grafica"></span>Resumen</a>
+  <button type="button" id="mas"><span class="icono" data-icono="menu"></span>Más</button>
+</nav>
+<div id="aviso" class="aviso" role="alert" hidden></div>
+<div id="voz" class="oculto" aria-live="polite"></div>
+<noscript><p class="ancho">PipaJunta necesita JavaScript para funcionar.</p></noscript>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
