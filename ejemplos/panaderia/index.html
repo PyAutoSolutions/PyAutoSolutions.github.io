@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panadería Trigo y Luna | Ejemplo, negocio ficticio</title>
+<meta name="description" content="Página de ejemplo para una panadería. El negocio es ficticio.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Fraunces;src:url(../../fuentes/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(../../fuentes/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:17px/1.55 Inter,system-ui,sans-serif;color:#4a2413;background:#fff}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(38px,10vw,68px)}h2{font-size:clamp(30px,7vw,42px)}
+p{margin:0}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+.aviso{background:#4a2413;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.aviso a{color:#fff}
+.hero{background:#f9c6d0;overflow:hidden}
+.hero .w{display:grid;gap:20px;padding-top:26px}
+.marca{font:700 20px Fraunces,Georgia,serif}
+.hero p{font-size:18px;margin:14px 0 20px;max-width:34ch}
+.btn[disabled]{opacity:.45;cursor:default}.btn{text-decoration:none;display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:0;border-radius:999px;background:#4a2413;color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:3px solid #4a2413;outline-offset:3px}
+.hero svg{display:block;width:100%;height:auto}
+section{padding:56px 0}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;margin-top:26px}
+.panes svg{width:100%;height:auto;display:block;border-radius:18px}
+.panes h3{font-size:20px;margin-top:10px}
+.panes p{font-weight:600}
+.info{background:#fff3cf}
+.info .w{display:grid;gap:32px}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px 20px;margin:18px 0 0;max-width:380px}
+dt,dd{margin:0}dd{font-weight:600;font-variant-numeric:tabular-nums}
+.info svg{width:100%;height:auto;border-radius:18px;display:block;margin-top:18px}
+.abierto{font-size:15px!important;font-weight:600;margin:14px 0 0!important}
+.cant{display:flex;align-items:center;gap:6px;margin-top:8px}.cant button{width:44px;height:44px;border:0;border-radius:50%;background:#4a2413;color:#fff;font:600 22px Inter,sans-serif;cursor:pointer}.cant output{min-width:34px;text-align:center;font-weight:700}
+.pedido{margin-top:36px;padding:26px 22px;border-radius:20px;background:#f9c6d0;display:grid;gap:12px;max-width:560px}.pedido h3{font-size:26px}.pedido .btn{justify-content:center}.pedido label{font-weight:600}.pedido select{height:50px;border:0;border-radius:12px;padding:0 14px;font:16px Inter,sans-serif;color:#4a2413;background:#fff}#cuenta{white-space:pre-line;font-variant-numeric:tabular-nums}
+footer{background:#4a2413;color:#fff;padding:28px 0;font-size:15px}
+#nota{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:#fff;color:#4a2413;border:2px solid #4a2413;border-radius:16px;padding:14px 18px;font-size:16px}
+#nota p{white-space:pre-line;background:#dcf5d8;color:#1d1d1d;border-radius:12px;padding:12px 14px;margin:12px 0}#nota{box-shadow:0 12px 50px #0006}#nota[hidden]{display:none}
+@media(min-width:760px){.hero .w{grid-template-columns:1fr 1.1fr;align-items:center;padding-top:20px}.hero .w>div+div{padding-bottom:36px}.marca{grid-column:1/-1}.panes{grid-template-columns:repeat(4,1fr)}.info .w{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="aviso">Ejemplo, negocio ficticio. <a href="../../#trabajos">Volver a PyAutoSolutions</a></p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="c"><path d="M12 92C12 44 48 18 100 18s88 26 88 74c0 20-34 30-88 30S12 112 12 92z"/></clipPath>
+<g id="concha"><path d="M12 92C12 44 48 18 100 18s88 26 88 74c0 20-34 30-88 30S12 112 12 92z" fill="#c9772f"/><path d="M22 84C24 46 54 25 100 25s76 21 78 59c-10 10-38 16-78 16s-68-6-78-16z" fill="currentColor"/><g fill="none" stroke="#c9772f" stroke-width="5" stroke-linecap="round" clip-path="url(#c)"><path d="M100 24v76M76 28C62 48 56 72 57 97M124 28c14 20 20 44 19 69M53 37C38 54 31 70 30 90M147 37c15 17 22 33 23 53"/></g><path d="M44 44c12-9 26-13 40-14" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></g>
+<g id="cuerno"><path d="M14 104C18 52 54 22 100 22s82 30 86 82c-14 12-30 8-38-6-10-18-26-28-48-28s-38 10-48 28c-8 14-24 18-38 6z" fill="#d98a35"/><g fill="none" stroke="#a9591c" stroke-width="6" stroke-linecap="round"><path d="M82 25c-6 14-7 30-3 46M118 25c6 14 7 30 3 46M52 39c-2 16 2 32 9 46M148 39c2 16-2 32-9 46M27 66c4 12 11 24 21 33M173 66c-4 12-11 24-21 33"/></g><path d="M62 42c10-7 22-10 34-10" fill="none" stroke="#fbd28b" stroke-width="6" stroke-linecap="round"/></g>
+<g id="bolillo"><path d="M8 80c14-32 48-48 92-48s78 16 92 48c-14 30-48 42-92 42S22 110 8 80z" fill="#dd9a48"/><path d="M38 74c30-18 94-18 124 0-30 14-94 14-124 0z" fill="#fbe0ac"/><path d="M38 74c30-18 94-18 124 0" fill="none" stroke="#a9591c" stroke-width="5" stroke-linecap="round"/></g>
+<g id="oreja"><path d="M100 118C70 96 14 96 14 60c0-24 20-38 42-34 20 4 36 18 44 36 8-18 24-32 44-36 22-4 42 10 42 34 0 36-56 36-86 58z" fill="#d98a35"/><g fill="none" stroke="#fbe0ac" stroke-width="6" stroke-linecap="round"><path d="M96 98C76 80 34 82 34 60c0-14 16-18 28-10 8 5 8 16-2 16"/><path d="M104 98c20-18 62-16 62-38 0-14-16-18-28-10-8 5-8 16 2 16"/></g></g>
+</defs></svg>
+
+<header class="hero"><div class="w">
+<div class="marca">Trigo y Luna</div>
+<div><h1>Pan dulce recién hecho, todos los días</h1>
+<p>Conchas, cuernitos y bolillo que salen del horno a las 7 de la mañana.</p>
+<a class="btn" href="#pan">Hacer un pedido</a><p class="abierto" id="abierto"></p></div>
+<svg viewBox="0 0 560 330" role="img" aria-label="Dibujo de una charola con conchas, cuernitos y orejas">
+<circle cx="280" cy="250" r="230" fill="#f2b632"/>
+<g color="#fff6e2"><use href="#concha" transform="translate(190 20) scale(.95)"/></g>
+<use href="#cuerno" transform="translate(40 84)"/><use href="#oreja" transform="translate(340 84)"/>
+<g color="#ee7f98"><use href="#concha" transform="translate(92 156)"/></g>
+<g color="#6d3a20"><use href="#concha" transform="translate(276 156)"/></g>
+<path d="M20 268h520l-24 44a18 18 0 0 1-16 10H60a18 18 0 0 1-16-10z" fill="#4a2413"/><path d="M20 268h520" stroke="#7a4527" stroke-width="8" stroke-linecap="round"/>
+</svg></div></header>
+
+<section id="pan"><div class="w"><h2>Elige tu pan</h2>
+<div class="panes">
+<article><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#fde3e8" d="M0 0h200v150H0z"/><g color="#ee7f98"><use href="#concha" transform="translate(20 18) scale(.8)"/></g></svg><h3>Concha</h3><p>$14</p><div class="cant" data-pan="Concha" data-precio="14"><button type="button" aria-label="Quitar concha">−</button><output>0</output><button type="button" aria-label="Agregar concha">+</button></div></article>
+<article><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#fff3cf" d="M0 0h200v150H0z"/><use href="#cuerno" transform="translate(20 18) scale(.8)"/></svg><h3>Cuernito</h3><p>$16</p><div class="cant" data-pan="Cuernito" data-precio="16"><button type="button" aria-label="Quitar cuernito">−</button><output>0</output><button type="button" aria-label="Agregar cuernito">+</button></div></article>
+<article><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#fff3cf" d="M0 0h200v150H0z"/><use href="#oreja" transform="translate(20 18) scale(.8)"/></svg><h3>Oreja</h3><p>$15</p><div class="cant" data-pan="Oreja" data-precio="15"><button type="button" aria-label="Quitar oreja">−</button><output>0</output><button type="button" aria-label="Agregar oreja">+</button></div></article>
+<article><svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#fde3e8" d="M0 0h200v150H0z"/><use href="#bolillo" transform="translate(20 14) scale(.8)"/></svg><h3>Bolillo</h3><p>$4</p><div class="cant" data-pan="Bolillo" data-precio="4"><button type="button" aria-label="Quitar bolillo">−</button><output>0</output><button type="button" aria-label="Agregar bolillo">+</button></div></article>
+</div>
+<form class="pedido" onsubmit="return false"><h3>Tu pedido</h3><p id="cuenta">Agrega pan con el botón +.</p>
+<label for="hora">¿A qué hora pasas?</label><select id="hora"><option>Lo antes posible</option><option>10:00</option><option>13:00</option><option>17:00</option><option>19:00</option></select>
+<button class="btn" id="mandar" type="button" disabled>Pedir por WhatsApp</button></form>
+</div></section>
+
+<section class="info"><div class="w">
+<div><h2>Horario</h2><dl><dt>Lunes a viernes</dt><dd>7:00 a 21:00</dd><dt>Sábado</dt><dd>7:00 a 20:00</dd><dt>Domingo</dt><dd>8:00 a 15:00</dd></dl></div>
+<div><h2>Dónde estamos</h2><p style="margin-top:14px">Calle Ejemplo 12, Ciudad de México</p>
+<svg viewBox="0 0 480 220" role="img" aria-label="Mapa de ejemplo con la ubicación de la panadería"><path fill="#f7dfa0" d="M0 0h480v220H0z"/><path d="M300 0h180v84H300z" fill="#c4d8a0"/><g stroke="#fff" stroke-width="20" fill="none"><path d="M-10 96h500M130-10v240M290-10v240M-10 176l500-24"/></g><path d="M210 122c-24-28-32-40-32-56a32 32 0 0 1 64 0c0 16-8 28-32 56z" fill="#d6405f"/><circle cx="210" cy="66" r="12" fill="#fff"/></svg></div>
+</div></section>
+<footer><div class="w">Panadería Trigo y Luna. Negocio ficticio con precios inventados, hecho como muestra por PyAutoSolutions.</div></footer>
+<div id="nota" role="dialog" aria-label="Mensaje de WhatsApp" hidden><b>Así llegaría a la panadería por WhatsApp:</b><p id="globo"></p><button class="btn" id="cerrar" type="button">Cerrar</button></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const lineas = [...document.querySelectorAll(".cant")];
+let mensaje = "";
+function sumar() {
+  const pedidos = lineas.map((l) => ({ n: l.dataset.pan, p: +l.dataset.precio, c: +l.querySelector("output").value })).filter((x) => x.c);
+  const total = pedidos.reduce((s, x) => s + x.c * x.p, 0);
+  const lista = pedidos.map((x) => x.c + " × " + x.n + ", $" + x.c * x.p).join("\n");
+  $("cuenta").textContent = total ? lista + "\nTotal: $" + total : "Agrega pan con el botón +.";
+  $("mandar").disabled = !total;
+  mensaje = "Hola, quiero hacer un pedido:\n" + lista + "\nTotal: $" + total + "\nPaso por él: " + $("hora").value.toLowerCase();
+}
+lineas.forEach((l) => l.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
+  const o = l.querySelector("output");
+  o.value = Math.min(99, Math.max(0, +o.value + (i ? 1 : -1)));
+  sumar();
+})));
+$("hora").addEventListener("change", sumar);
+$("mandar").addEventListener("click", () => { sumar(); $("globo").textContent = mensaje; $("nota").hidden = false; $("cerrar").focus(); });
+$("cerrar").addEventListener("click", () => { $("nota").hidden = true; $("mandar").focus(); });
+
+// Abierto o cerrado, con la hora de la Ciudad de México.
+const partes = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Mexico_City", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+const [abre, cierra] = { Sat: [7, 20], Sun: [8, 15] }[partes.weekday] || [7, 21];
+const hora = +partes.hour;
+$("abierto").textContent = hora >= abre && hora < cierra ? "Abierto ahora. Cerramos a las " + cierra + ":00." : "Cerrado ahora. Revisa el horario abajo.";
+</script>
+</body>
+</html>
