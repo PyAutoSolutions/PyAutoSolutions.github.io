@@ -294,7 +294,7 @@ html:not(.anima) .ruta .bici{left:12px}
 .mesa.lista canvas{opacity:1}.mesa.lista picture{visibility:hidden}
 .giros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .giros button{min-height:52px;border:1px solid #6d85a4;border-radius:10px;background:none;color:#fff;font-weight:600}
-.giros button:hover{background:#ffffff14}.giros [aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:var(--marino)}
+.giros button:hover{background:#ffffff14}.giros button[aria-pressed=true]{background:#f2b632;border-color:#f2b632;color:var(--marino)}
 .respuesta{min-height:138px;margin-top:22px}.respuesta p{margin-top:6px;font-size:18px;max-width:34em}
 .toque .enlace{color:#fff}.toque :focus-visible,.portada :focus-visible,.cierre :focus-visible,.recibo :focus-visible{outline-color:#f2b632}
 .sonido{min-height:44px;padding:0;border:0;background:none;color:#dbe5f0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
