@@ -86,7 +86,7 @@
       if (escena3d) escena3d.seguir(cerca && !document.hidden);
       if (!cerca || pedido) return;
       pedido = true;
-      import("./3d/mostrador3d.js").then((m) => m.iniciar(lienzo, { alTocar: elegir, alLampara: (si) => sonar([si ? 1900 : 1300]), quieto, noche: document.documentElement.classList.contains("noche") })).then((x) => {
+      import("./3d/mostrador3d.js?v=dd96b655").then((m) => m.iniciar(lienzo, { alTocar: elegir, alLampara: (si) => sonar([si ? 1900 : 1300]), quieto, noche: document.documentElement.classList.contains("noche") })).then((x) => {
         escena3d = x;
         $("lampara").hidden = false;
         mesa.classList.add("lista");
@@ -103,7 +103,7 @@
       if (bodega.escena) bodega.escena.seguir(ve && !document.hidden);
       if (!ve || pide) return;
       pide = true;
-      import("./3d/bodega3d.js").then((m) => m.iniciar($("b-lienzo"), { piezas: bodega.piezas, quieto, alTocar: (i) => $("i-piezas").children[i].querySelector("button").click() })).then((x) => {
+      import("./3d/bodega3d.js?v=08aa801e").then((m) => m.iniciar($("b-lienzo"), { piezas: bodega.piezas, quieto, alTocar: (i) => $("i-piezas").children[i].querySelector("button").click() })).then((x) => {
         bodega.escena = x; caja.classList.add("lista"); x.seguir(ve);
       }).catch((e) => console.info("Se queda la foto del anaquel:", e.message));
     }, { rootMargin: "300px 0px" }).observe(caja);

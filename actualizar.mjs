@@ -2,6 +2,7 @@
 // Uso: node actualizar.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
 const { SERVICIOS, renglonHTML, casillaHTML } = createRequire(import.meta.url)("./servicios.js");
 let html = readFileSync(new URL("index.html", import.meta.url), "utf8");
 const poner = (marca, texto) => {
@@ -21,5 +22,13 @@ poner("datos", '<script type="application/ld+json">' + JSON.stringify({
     itemOffered: { "@type": "Service", name: s.nombre, description: s.problema + " " + s.incluye },
   })) },
 }) + "</script>");
-writeFileSync(new URL("index.html", import.meta.url), html);
+// Cada archivo lleva su versión (?v=…). Si cambia, el navegador baja el nuevo y no mezcla la página nueva con partes viejas.
+const lugar = (n) => new URL(n, import.meta.url), version = (n) => createHash("sha256").update(readFileSync(lugar(n))).digest("hex").slice(0, 8);
+for (const n of ["historia.js", "juego.js"]) {
+  const t = readFileSync(lugar(n), "utf8").replace(/import\("\.\/(3d\/[a-z0-9]+\.js)(\?v=\w+)?"\)/g, (_, f) => `import("./${f}?v=${version(f)}")`);
+  writeFileSync(lugar(n), t);
+}
+const conVersion = (t) => t.replace(/(href|src)="([\w./-]+\.(?:css|js))(\?v=\w+)?"/g, (_, a, f) => `${a}="${f}?v=${version(f)}"`);
+writeFileSync(lugar("index.html"), conVersion(html));
+for (const n of ["privacidad.html", "creditos.html"]) writeFileSync(lugar(n), conVersion(readFileSync(lugar(n), "utf8")));
 console.log("Listo:", SERVICIOS.length, "servicios.");

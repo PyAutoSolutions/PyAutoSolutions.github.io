@@ -7,7 +7,7 @@ HTML, CSS y JavaScript sin compilar. Lo que se sube a `main` se publica solo.
 ## Cambiar un precio o un texto de un servicio
 
 1. Abre `servicios.js` y cambia el dato en la lista.
-2. Corre `node actualizar.mjs`. Copia los nombres y precios al HTML, para Google y para quien no tenga JavaScript.
+2. Corre `node actualizar.mjs`. También hay que correrlo después de cambiar un archivo `.js` o `.css`, porque les pone su versión. Copia los nombres y precios al HTML, para Google y para quien no tenga JavaScript.
 3. Sube los cambios.
 
 ## Archivos

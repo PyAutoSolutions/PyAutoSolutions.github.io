@@ -182,7 +182,7 @@
     if (d3) d3.seguir(cerca && !document.hidden);
     if (!cerca || pedido || ahorra || !hayWebGL()) return;
     pedido = true;
-    import("./3d/juego3d.js").then((m) => m.iniciar(lienzo)).then((x) => {
+    import("./3d/juego3d.js?v=0ae2a305").then((m) => m.iniciar(lienzo)).then((x) => {
       d3 = x;
       caja.classList.add("lista");
       d3.seguir(cerca);

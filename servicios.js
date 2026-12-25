@@ -132,7 +132,7 @@ const SERVICIOS = [
     frase: "Si te va a alcanzar, semana por semana.",
     problema: "No sabes si te va a alcanzar el dinero.",
     incluye: "Proyección de 13 semanas y escenarios si los clientes se atrasan. No sustituye al contador.",
-    para: "Negocios pequeños y despachos.", claves: "dinero alcanza gastos nomina renta proyeccion" },
+    para: "Negocios pequeños y despachos.", claves: "dinero alcanza gastos renta proyeccion" },
   { id: "costos", nivel: "sistema", cat: "dinero", nombre: "Costos y precios", precio: 10000, muestra: true,
     frase: "Cuánto ganas con cada producto.",
     problema: "No sabes cuánto ganas con cada producto.",
