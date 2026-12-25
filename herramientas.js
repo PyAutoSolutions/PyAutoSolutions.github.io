@@ -1,30 +1,36 @@
 "use strict";
 
 /* ---------- Pestañas ---------- */
-{
-  const pestanas = [...document.querySelectorAll("[role=tab]")];
-  const abrir = (cual, enfocar) => {
-    pestanas.forEach((p) => {
-      const activa = p === cual;
-      p.setAttribute("aria-selected", activa);
-      p.tabIndex = activa ? 0 : -1;
-      document.getElementById(p.getAttribute("aria-controls")).hidden = !activa;
-    });
-    if (enfocar) cual.focus();
-    if (cual.id === "tab-qr") prepararQR();
-  };
+const abrirPestana = (id, enfocar) => {
+  const cual = document.getElementById(id);
+  cual.closest("[role=tablist]").querySelectorAll("[role=tab]").forEach((p) => {
+    const activa = p === cual;
+    p.setAttribute("aria-selected", activa);
+    p.tabIndex = activa ? 0 : -1;
+    document.getElementById(p.getAttribute("aria-controls")).hidden = !activa;
+  });
+  if (enfocar) cual.focus();
+  // En celular las pestañas se pasan de lado: la elegida queda a la vista, sin mover la página.
+  const fila = cual.parentElement;
+  fila.scrollLeft = cual.offsetLeft - fila.offsetLeft - 20;
+  if (id === "tab-qr") prepararQR();
+  document.dispatchEvent(new CustomEvent("pestana", { detail: id }));
+};
+document.querySelectorAll("[role=tablist]").forEach((grupo) => {
+  const pestanas = [...grupo.querySelectorAll("[role=tab]")];
   pestanas.forEach((p, i) => {
-    p.addEventListener("click", () => abrir(p));
+    p.addEventListener("click", () => abrirPestana(p.id));
     p.addEventListener("keydown", (e) => {
       const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (paso) abrir(pestanas[(i + paso + pestanas.length) % pestanas.length], true);
+      if (paso) abrirPestana(pestanas[(i + paso + pestanas.length) % pestanas.length].id, true);
     });
   });
-  document.querySelectorAll("[data-abrir]").forEach((a) =>
-    a.addEventListener("click", () => abrir(document.getElementById(a.dataset.abrir)))
-  );
-  abrir(pestanas[0]);
-}
+  abrirPestana(pestanas[0].id);
+});
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-abrir],[data-demo]");
+  if (a) abrirPestana(a.dataset.abrir || "d-" + a.dataset.demo);
+});
 
 /* ---------- 1. Revisor de Excel ---------- */
 const EJEMPLO = [
@@ -315,4 +321,45 @@ function pintarQR() {
   };
   caja.addEventListener("change", contar);
   contar();
+}
+
+/* ---------- Horas perdidas ---------- */
+const enPesos = (n) => "$" + n.toLocaleString("es-MX", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+const leerNumero = (campo) => { const n = Number(campo.value.replace(/[$,\s]/g, "")); return campo.value.trim() && Number.isFinite(n) && n >= 0 ? n : null; };
+const renglones = (dl, filas) => dl.replaceChildren(...filas.map(([a, b]) => {
+  const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+  dt.textContent = a; dd.textContent = b; div.append(dt, dd); return div;
+}));
+{
+  const $ = (id) => document.getElementById(id);
+  const pintar = () => {
+    const horas = +$("h-horas").value, parte = +$("h-parte").value, pago = leerNumero($("h-pago"));
+    $("h-horas-n").textContent = horas + (horas === 1 ? " hora" : " horas");
+    $("h-parte-n").textContent = parte + "%";
+    if (pago === null) { $("h-resumen").textContent = "Escribe cuánto vale una hora, solo con números."; $("h-cuentas").replaceChildren(); return; }
+    const alAno = horas * 52, quita = alAno * parte / 100, dinero = Math.round(quita * pago);
+    $("h-resumen").textContent = "Esa tarea te cuesta " + enPesos(alAno * pago) + " al año.";
+    renglones($("h-cuentas"), [["Horas al año", alAno.toLocaleString("es-MX")], ["Horas que podrías quitar", Math.round(quita).toLocaleString("es-MX")], ["Lo que valen esas horas", enPesos(dinero)],
+      ["Un sistema de $10,000 se paga en", dinero > 0 ? (() => { const m = Math.ceil(10000 / (dinero / 12)); return m > 36 ? "más de 3 años. Quizá te conviene un arreglo" : m + (m === 1 ? " mes" : " meses"); })() : "no se paga solo"]]);
+    ponerMensaje($("h-enviar"), "Hola, tengo una tarea que me quita " + $("h-horas-n").textContent + " a la semana. Quiero saber si se puede automatizar. La tarea es: ");
+  };
+  $("p-horas").addEventListener("input", pintar);
+  pintar();
+}
+
+/* ---------- Precio y ganancia ---------- */
+{
+  const $ = (id) => document.getElementById(id);
+  const pintar = () => {
+    const costo = leerNumero($("g-costo")), precio = leerNumero($("g-precio")), desc = +$("g-desc").value / 100;
+    $("g-desc-n").textContent = $("g-desc").value + "%";
+    if (costo === null || !precio) { $("g-resumen").textContent = "Escribe los dos precios, solo con números."; $("g-cuentas").replaceChildren(); return; }
+    const neto = document.querySelector("[name=g-iva]:checked").value === "con" ? precio / 1.16 : precio;
+    const final = neto * (1 - desc), gana = final - costo, r = (n) => Math.round(n * 100) / 100, tope = Math.floor((1 - costo / neto) * 1000) / 10;
+    $("g-resumen").textContent = gana > 0.004 ? "Ganas " + enPesos(r(gana)) + " por pieza." : gana > -0.005 ? "No ganas ni pierdes." : "Pierdes " + enPesos(r(-gana)) + " por pieza.";
+    renglones($("g-cuentas"), [["Recibes sin IVA, con el descuento", enPesos(r(final))], ["Te cuesta", enPesos(costo)], ["De cada $100 que recibes, ganas", final > 0 ? enPesos(r(gana / final * 100)) : "$0"],
+      ["Descuento más grande sin perder", tope > 0 ? tope + "%" : "ninguno"], ["Precio sin descuento para ganar 30%", enPesos(r(costo / 0.7)) + " más IVA"]]);
+  };
+  $("p-margen").addEventListener("input", pintar);
+  pintar();
 }

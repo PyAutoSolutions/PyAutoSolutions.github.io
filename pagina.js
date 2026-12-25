@@ -1,5 +1,4 @@
 "use strict";
-const pesos = (n) => "$" + n.toLocaleString("es-MX");
 
 /* ---------- Muestra al momento ---------- */
 {
@@ -134,8 +133,9 @@ const pesos = (n) => "$" + n.toLocaleString("es-MX");
 /* ---------- Cotizador ---------- */
 {
   const $ = (id) => document.getElementById(id);
-  const opciones = [...document.querySelectorAll("#cotizador input")];
+  const opciones = [...document.querySelectorAll("#cotizador input[type=checkbox]")];
   const pintar = () => {
+    document.querySelectorAll("[data-cotizar]").forEach((b) => { const o = opciones.find((x) => x.dataset.id === b.dataset.cotizar); b.textContent = o && o.checked ? "Quitar de mi cotización" : "Agregar a mi cotización"; });
     const elegidas = opciones.filter((o) => o.checked);
     const total = elegidas.reduce((s, o) => s + Number(o.dataset.precio || 0), 0);
     const porCotizar = elegidas.filter((o) => !o.dataset.precio && !("aparte" in o.dataset)), dominio = elegidas.some((o) => "aparte" in o.dataset);
@@ -164,7 +164,36 @@ const pesos = (n) => "$" + n.toLocaleString("es-MX");
   $("c-fecha").textContent = new Intl.DateTimeFormat("es-MX", { timeZone: "America/Mexico_City", dateStyle: "long" }).format(new Date());
   $("cotizador").addEventListener("change", (e) => { pintar(); if (e.target.checked && window.ruido) window.ruido("papel"); });
   $("c-copiar").addEventListener("click", () => copiar($("c-enviar").dataset.mensaje, "Cotización copiada."));
+  $("c-vaciar").addEventListener("click", () => { opciones.forEach((o) => { o.checked = false; }); pintar(); });
+  // El enlace guarda solo los nombres cortos de lo elegido: #cotizacion=citas,crm
+  const claveDe = (o) => o.dataset.id || simple(o.dataset.nombre).replace(/ /g, "-");
+  $("c-compartir").addEventListener("click", () => {
+    const e = opciones.filter((o) => o.checked).map(claveDe);
+    if (!e.length) return avisoCorto("Primero elige algo.");
+    copiar(location.href.split("#")[0] + "#cotizacion=" + e.join(","), "Enlace de la cotización copiado.");
+  });
+  const deEnlace = () => {
+    const m = /^#cotizacion=([a-z0-9,-]{1,900})$/.exec(location.hash);
+    if (!m) return;
+    const e = new Set(m[1].split(","));
+    opciones.forEach((o) => { o.checked = e.has(claveDe(o)); });
+    pintar();
+    document.dispatchEvent(new Event("cotizacion"));
+    irA(document.getElementById("precios"));
+  };
+  addEventListener("hashchange", deEnlace);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cotizar]");
+    if (!b) return;
+    const o = opciones.find((x) => x.dataset.id === b.dataset.cotizar);
+    o.checked = !o.checked;
+    pintar();
+    document.dispatchEvent(new Event("cotizacion"));
+    avisoCorto(o.checked ? "Agregado. Tu cotización va en " + $("c-total").textContent.toLowerCase() + "." : "Lo quité de tu cotización.");
+  });
   pintar();
+  deEnlace();
+  if (location.hash.startsWith("#cotizacion=")) addEventListener("load", () => setTimeout(deEnlace, 350));
 }
 
 /* ---------- Hora de la Ciudad de México ---------- */

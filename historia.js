@@ -11,6 +11,7 @@
     estetica: ["Estética", "Cortes y precios, fotos de tus trabajos y solicitud de cita.", "estetica", [1240, 2090]],
     papeleria: ["Papelería", "Lista de útiles, precios de copias e impresiones y pedidos por mensaje.", "papeleria", [150, 210]],
   };
+  const SISTEMAS = { panaderia: ["costos", "punto-venta", "produccion"], taller: ["citas", "portal", "mantenimiento"], estetica: ["citas", "comisiones", "inventario-web"], papeleria: ["punto-venta", "inventario-web", "pronostico"] };
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mesa = document.querySelector(".mesa"), lienzo = $("mostrador");
   let escena3d = null, audio = null, conSonido = true;
@@ -48,6 +49,10 @@
     const [titulo, texto, giro, notas] = GIROS[n];
     $("g-titulo").textContent = titulo;
     $("g-texto").textContent = texto;
+    $("g-sistemas").replaceChildren("También le sirve: ", ...SISTEMAS[n].flatMap((id, i, l) => {
+      const a = document.createElement("a"); a.href = "#servicio-" + id; a.textContent = SERVICIOS.find((s) => s.id === id).nombre.toLowerCase();
+      return [a, i === l.length - 1 ? "." : i === l.length - 2 ? " y " : ", "];
+    }));
     $("g-enlace").hidden = false;
     $("g-enlace").dataset.giro = giro;
     document.querySelectorAll("[data-pieza]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pieza === n));
@@ -89,6 +94,19 @@
       }).catch((e) => console.info("Se queda la foto del mostrador:", e.message));
     }, { rootMargin: "500px 0px" }).observe(mesa);
     document.addEventListener("visibilitychange", () => { if (escena3d) escena3d.seguir(cerca && !document.hidden); });
+
+    // Anaquel de la demostración de inventario
+    const caja = $("bodega");
+    let pide = false, ve = false;
+    new IntersectionObserver(([e]) => {
+      ve = e.isIntersecting;
+      if (bodega.escena) bodega.escena.seguir(ve && !document.hidden);
+      if (!ve || pide) return;
+      pide = true;
+      import("./3d/bodega3d.js").then((m) => m.iniciar($("b-lienzo"), { piezas: bodega.piezas, quieto, alTocar: (i) => $("i-piezas").children[i].querySelector("button").click() })).then((x) => {
+        bodega.escena = x; caja.classList.add("lista"); x.seguir(ve);
+      }).catch((e) => console.info("Se queda la foto del anaquel:", e.message));
+    }, { rootMargin: "300px 0px" }).observe(caja);
   }
 }
 
@@ -110,6 +128,7 @@ if (window.gsap && window.ScrollTrigger) {
     const raiz = document.documentElement;
     raiz.classList.add("anima");
 
+    const limpieza = [];   // Lo que hay que limpiar a mano
     gsap.to(".avance", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 
     // 1. Portada en capas
@@ -118,6 +137,48 @@ if (window.gsap && window.ScrollTrigger) {
       .to("[data-capa=bici]", { yPercent: 7, xPercent: 7, scale: 1.05, ease: "none" }, 0)
       .to("[data-capa=charola]", { yPercent: -28, scale: 1.08, ease: "none" }, 0)
       .to(".portada .dicho", { yPercent: 34, opacity: 0, ease: "none", duration: 0.7 }, 0);
+
+    // El objeto del catálogo gira conforme avanza la lista
+    {
+      const gira = uno("#gira");
+      ScrollTrigger.create({ trigger: ".catalogo", start: "top 80%", end: "bottom 30%", onUpdate: (s) => { const v = (s.progress * 5) % 2, f = Math.round((v > 1 ? 2 - v : v) * 15); gira.style.backgroundPositionX = (f / 15) * 100 + "%"; } });
+    }
+
+    // De los papeles al sistema: una secuencia de imágenes 3D que avanza con el dedo
+    {
+      const lienzo = uno("#r-lienzo"), x = lienzo.getContext("2d"), angosta = innerWidth < 700, TOTAL = angosta ? 34 : 40, carpeta = angosta ? "m" : "d", d = todos(".dichos li");
+      const imgs = new Array(TOTAL), p = { f: 0 };
+      let pedidas = false, ultimo = -1;
+      // Si el cuadro exacto no ha bajado, se usa el más cercano que ya esté.
+      const pintar = () => {
+        const f = Math.round(p.f);
+        let c = -1;
+        for (let k = 0; k < TOTAL && c < 0; k++) for (const q of [f - k, f + k]) if (imgs[q] && imgs[q].listo) { c = q; break; }
+        if (c < 0 || c === ultimo) return;
+        ultimo = c;
+        const im = imgs[c], w = lienzo.width, h = lienzo.height, k = Math.max(w / im.width, h / im.height), a = im.width * k, b = im.height * k;
+        x.drawImage(im, (w - a) / 2, (h - b) / 2, a, b);
+        lienzo.style.opacity = 1;
+      };
+      const medirL = () => { const k = Math.min(devicePixelRatio || 1, 1.5); lienzo.width = Math.round(lienzo.clientWidth * k); lienzo.height = Math.round(lienzo.clientHeight * k); ultimo = -1; pintar(); };
+      const pedir = () => {
+        if (pedidas) return;
+        pedidas = true; medirL();
+        // Primero uno de cada cuatro, para que se vea completa cuanto antes.
+        const orden = [...Array(TOTAL).keys()].sort((a, b) => (a % 4 ? 1 : 0) - (b % 4 ? 1 : 0) || a - b);
+        orden.forEach((i) => { const im = new Image(); im.decoding = "async"; im.onload = () => { im.listo = true; pintar(); }; im.src = "img/rollo/" + carpeta + String(i).padStart(2, "0") + ".webp"; imgs[i] = im; });
+      };
+      ScrollTrigger.create({ trigger: ".sistema", start: "top 260%", onEnter: pedir, onEnterBack: pedir });
+      gsap.set(d.slice(1), { autoAlpha: 0, y: 34 });
+      const t = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".sistema .fija", start: "top top", end: "+=300%", pin: true, scrub: 0.5, anticipatePin: 1, onRefresh: () => { if (pedidas) medirL(); }, onEnter: pedir, onEnterBack: pedir } });
+      t.to(p, { f: TOTAL - 1, duration: 3, onUpdate: pintar }, 0);
+      [1, 2].forEach((i) => t.to(d[i - 1], { autoAlpha: 0, y: -30, duration: 0.18 }, i * 1.02 - 0.16).to(d[i], { autoAlpha: 1, y: 0, duration: 0.24 }, i * 1.02 + 0.06));
+      t.to(d[2], { autoAlpha: 0, duration: 0.15 }, 2.62).to({}, { duration: 0.12 }, 3);
+      limpieza.push(() => { lienzo.style.opacity = 0; pedidas = false; });
+    }
+
+    // Las barras de los niveles y pruebas suben al llegar
+    todos(".pruebas > div,.acuerdos li").forEach((e) => gsap.from(e, { y: 60, scale: 0.94, transformOrigin: "left bottom", ease: "none", scrollTrigger: { trigger: e, start: "top 98%", end: "top 74%", scrub: 0.4 } }));
 
     // 2. Historia fija: cuatro momentos y cuatro pantallas
     {
@@ -210,8 +271,11 @@ if (window.gsap && window.ScrollTrigger) {
     document.addEventListener("toggle", medir, true);
     const cambios = (e) => { if (e.target.closest("[role=tab],[data-filtro],[data-abrir],#ex-ejemplo,#ex-borrar")) medir(); };
     document.addEventListener("click", cambios);
+    document.addEventListener("alto", medir);
 
     return () => {
+      limpieza.forEach((f) => f());
+      document.removeEventListener("alto", medir);
       raiz.classList.remove("anima");
       gsap.ticker.remove(cinta);
       clearTimeout(espera);

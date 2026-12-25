@@ -4,7 +4,7 @@
 // Mientras esté vacío, los botones abren el Messenger de la página de Facebook.
 const NUMERO = "";
 
-const MENSAJE = "Hola, quiero una muestra de página web";
+const MENSAJE = "Hola, vi tu página y quiero preguntar por un servicio. En mi negocio pasa esto: ";
 const HAY_NUMERO = /^\d{10}$/.test(NUMERO);
 
 function avisoCorto(texto) {
@@ -41,12 +41,13 @@ function ponerMensaje(boton, mensaje) {
 }
 
 document.querySelectorAll("[data-escribir]").forEach((b) => ponerMensaje(b, MENSAJE));
-document.querySelectorAll("[data-enviar]").forEach((b) => b.addEventListener("click", () => {
-  if (!HAY_NUMERO) copiar(b.dataset.mensaje, "Mensaje copiado. Pégalo en el chat.");
-}));
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-enviar]");
+  if (b && !HAY_NUMERO) copiar(b.dataset.mensaje, "Mensaje copiado. Pégalo en el chat.");
+});
 
 if (HAY_NUMERO) {
   document.getElementById("pie-whatsapp").hidden = false;
-  document.querySelector(".fijo .boton").textContent = "Escríbeme por WhatsApp";
+  document.querySelector(".fijo .boton").textContent = "Mándame WhatsApp";
   document.querySelectorAll("[data-nota-chat]").forEach((n) => { n.textContent = "Se abre WhatsApp con el mensaje ya escrito. Tú decides si lo mandas."; });
 }
