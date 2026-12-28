@@ -1,0 +1,88 @@
+<!doctype html><html lang="es-MX"><meta charset="utf-8"><style>
+@font-face{font-family:BC;src:url(fuentes/barlow-condensed.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(fuentes/inter.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#140805;font-family:Inter;position:relative}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+h2{position:absolute;left:80px;right:60px;top:215px;font:800 158px/.92 BC;letter-spacing:-.015em}
+h2 span{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .04em .1em 0;margin-bottom:-.1em}h2 i{display:inline-block;font-style:normal}
+.sub{position:absolute;left:80px;right:90px;top:1420px;font:650 50px/1.25 Inter;letter-spacing:-.02em}
+.ej{position:absolute;right:60px;top:150px;font:600 28px Inter;opacity:.8}
+.gl{position:absolute;border-radius:44px;font:650 60px/1.18 Inter;letter-spacing:-.025em;padding:38px 48px}
+.a{position:absolute}
+.w{position:absolute;left:-200px;width:1480px;height:2500px;top:-300px;visibility:hidden}
+.fila{display:flex;justify-content:space-between;font:650 46px/84px Inter;letter-spacing:-.025em}
+</style><body>
+<section class="s" id="s1" style="background:#d94f78"></section>
+<section class="s" id="s2" style="background:#ff5a1f"><div class="a" id="g2" style="left:70px;top:520px;font:850 236px/.89 BC;color:#fff;letter-spacing:-.02em"></div></section>
+<section class="s" id="s3" style="background:#12263f;color:#fff"><div class="ej">Datos de ejemplo</div><h2>Eliges y el total sale solo</h2></section>
+<section class="s" id="s4" style="background:#f2b431;color:#2a1604"><div class="ej">Datos de ejemplo</div><h2>Tu PDF, con logo y folio</h2></section>
+<section class="s" id="s5" style="background:#147a48;color:#fff"><div class="ej">Datos de ejemplo</div><h2>Y sin vender muy barato</h2><p class="sub">Tú pones el descuento máximo. El cotizador no deja pasarse.</p></section>
+<section class="s" id="s6" style="background:#fff3e6;color:#2a1207"><h2>Lo ves antes de pagar</h2></section>
+<section class="s" id="s7" style="background:#140805;color:#fff"><div id="logo"></div><div id="fin"></div></section>
+<div class="w" id="w0"></div><div class="w" id="w1"></div><div class="w" id="w2"></div>
+<script src="vendor/gsap.min.js"></script><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],E=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const ext=(n,c)=>Array.from({length:n/2},(_,i)=>`${(i+1)*2}px ${(i+1)*2}px 0 ${c}`).join(',');
+let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;const P=n=>'$'+Math.round(n).toLocaleString('en-US');
+const T=gsap.timeline({paused:true});
+$$('h2').forEach(h=>h.innerHTML=h.textContent.split(' ').map(w=>`<span><i>${w}</i></span>`).join(' '));
+// transición: tres hojas inclinadas que suben
+const hojas=(t,cs,from,to)=>{cs.forEach((c,i)=>{const w='#w'+i;T.set(w,{backgroundColor:c,visibility:'visible',rotation:-7},t-.36+i*.07);T.fromTo(w,{y:2700},{y:0,duration:.36,ease:'power3.inOut'},t-.36+i*.07)});
+ T.set(from,{visibility:'hidden'},t+.15);T.set(to,{visibility:'visible'},t+.15);T.set(['#w0','#w1'],{visibility:'hidden'},t+.15);T.to('#w2',{y:-2900,duration:.4,ease:'power3.inOut'},t+.15);T.set('#w2',{visibility:'hidden'},t+.56)};
+const head=(s,t)=>{T.from(`${s} h2 i`,{yPercent:115,duration:.5,ease:'power3.out',stagger:.06},t+.25);if($(s+' .sub'))T.from(`${s} .sub`,{y:50,autoAlpha:0,duration:.45},t+.7)};
+const play=(c,w)=>`<svg viewBox="0 0 100 92" width="${w}" style="display:block;overflow:visible"><path d="M34 3C40 12 60 12 66 3L80 8 99 28 85 42 78 36V90H22V36L15 42 1 28 20 8Z" fill="${c}" stroke="rgba(0,0,0,.28)" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 3C40 17 60 17 66 3" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2.5"/></svg>`;
+
+/* 1 chat y reloj */
+{const s=$('#s1');T.set(s,{visibility:'visible'},0);
+ s.append(E(`<div class="a" id="reloj" style="left:80px;top:215px;font:850 330px/.85 BC;color:#fff;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-shadow:${ext(20,'#7a1c3b')}">10:02</div>`));
+ const b=[[`<div class="gl" style="left:80px;top:610px;width:800px;background:#fff;color:#2a1207;border-bottom-left-radius:8px;box-shadow:${ext(16,'#7a1c3b')}">Hola, ¿cuánto por 100 playeras con mi logo?</div>`,.15],[`<div class="gl" style="left:230px;top:890px;width:770px;background:#140805;color:#fff;border-bottom-right-radius:8px;box-shadow:${ext(16,'#7a1c3b')}">Déjame hacerte la cotización <span id="pt">...</span></div>`,.95],[`<div class="gl" style="left:80px;top:1170px;width:560px;background:#fff;color:#2a1207;border-bottom-left-radius:8px;box-shadow:${ext(16,'#7a1c3b')}">¿Sigues ahí?</div>`,1.9],[`<div class="gl" style="left:80px;top:1360px;width:880px;background:#ffd9d2;color:#c41b0c;font-weight:800;font-size:76px;border-bottom-left-radius:8px;box-shadow:${ext(20,'#7a1c3b')}">Ya le compré a otro</div>`,3.0]];
+ b.forEach(([h,t],i)=>{const e=E(h);s.append(e);T.from(e,{scale:0,transformOrigin:i==1?'100% 100%':'0% 100%',duration:.36,ease:'back.out(1.6)'},t);if(i==3)T.to(e,{x:14,duration:.05,yoyo:true,repeat:9},3.4)});
+ const o={v:602};const fm=()=>{const v=Math.round(o.v),h=Math.floor(v/60),m=v%60;$('#reloj').textContent=(h>12?h-12:h)+':'+String(m).padStart(2,'0')};
+ T.to(o,{v:607,duration:.8,ease:'none',onUpdate:fm},.2);T.to(o,{v:1005,duration:1.9,ease:'power2.inOut',onUpdate:fm},1.1);
+ T.to('#pt',{opacity:.2,duration:.2,yoyo:true,repeat:11},1.2);T.fromTo('#reloj',{scale:1},{scale:1.08,transformOrigin:'0 50%',duration:.12,yoyo:true,repeat:1},3.0)}
+/* 2 */
+hojas(4.5,['#7a1c3b','#f2b431','#ff5a1f'],'#s1','#s2');
+$('#g2').innerHTML='Que cotizar|no te quite|la venta'.split('|').map(l=>[...l].map(c=>c==' '?'&nbsp;':`<i style="display:inline-block;font-style:normal;text-shadow:${ext(22,'#7d2207')}">${c}</i>`).join('')).join('<br>');
+T.from('#g2 i',{y:()=>-500-R()*300,rotation:()=>(R()-.5)*50,duration:.55,ease:'bounce.out',stagger:.02},4.75);T.set('#g2 i',{autoAlpha:1},4.75);
+T.to('#g2 i',{y:-26,duration:.14,yoyo:true,repeat:1,stagger:.02,ease:'sine.out'},6.15);
+/* 3 cotizador */
+hojas(7.2,['#7d2207','#8fb9e0','#12263f'],'#s2','#s3');head('#s3',7.2);
+{const s=$('#s3'),g=E('<div class="a" style="left:80px;top:560px;width:920px;height:400px"></div>');s.append(g);const C=['#ff5a1f','#f2b431','#d94f78','#8fb9e0','#fff3e6'];
+ for(let i=0;i<50;i++){const e=E(`<div class="a pl" style="left:${(i%10)*93}px;top:${Math.floor(i/10)*78}px">${play(C[(i*3+Math.floor(i/10))%5],82)}</div>`);g.append(e);T.from(e,{scale:0,rotation:(R()-.5)*160,y:-80,duration:.3,ease:'back.out(1.8)'},8.75+Math.pow(i/50,.8)*1.35)}
+ const big=E(`<div class="a" style="left:270px;top:-30px">${play('#ff5a1f',390)}<b class="a" style="left:0;width:390px;top:150px;text-align:center;font:850 92px BC;color:#fff">TU LOGO</b></div>`);g.append(big);T.from(big,{y:900,rotation:-30,duration:.5,ease:'back.out(1.2)'},7.75);T.to(big,{scale:.2,autoAlpha:0,duration:.25,ease:'power2.in'},8.6);
+ const c=E(`<div class="a" style="left:80px;top:985px;width:905px;height:520px;background:#fff;color:#12263f;border-radius:34px;padding:34px 48px;box-shadow:${ext(24,'#050d18')}"><div class="fila"><span><b id="q">10</b> playeras × $85</span><b id="f1">$850</b></div><div class="fila" id="r2" style="color:#c41b0c"><span>Descuento por mayoreo 10%</span><b id="f2">−$0</b></div><div class="fila" id="r3"><span>IVA 16%</span><b id="f3">$0</b></div><div id="tt" class="a" style="left:-22px;right:-22px;bottom:-6px;height:190px;background:#ff5a1f;color:#fff;border-radius:30px;padding:0 60px;display:flex;justify-content:space-between;align-items:center;font:800 92px BC;box-shadow:${ext(16,'#7d2207')}"><span>Total</span><span id="f4" style="font-size:158px;font-variant-numeric:tabular-nums">$850</span></div></div>`);s.append(c);T.from(c,{y:1000,duration:.5,ease:'power3.out'},8.1);
+ const o={n:10,d:0,i:0};const up=()=>{const n=Math.round(o.n),a=n*85,d=a*.1*o.d,v=(a-d)*.16*o.i;$('#q').textContent=n;$('#f1').textContent=P(a);$('#f2').textContent='−'+P(d);$('#f3').textContent=P(v);$('#f4').textContent=P(a-d+v)};
+ T.to(o,{n:100,duration:1.35,ease:'power1.in',onUpdate:up},8.75);T.to(o,{d:1,duration:.5,onUpdate:up},10.5);T.to(o,{i:1,duration:.5,onUpdate:up},11.2);
+ T.from('#r2',{x:-300,autoAlpha:0,duration:.35,ease:'power3.out'},10.3);T.from('#r3',{x:-300,autoAlpha:0,duration:.35,ease:'power3.out'},11.0);
+ T.to('#tt',{scale:1.07,duration:.14,yoyo:true,repeat:3},11.75);T.to('.pl',{y:-22,duration:.16,yoyo:true,repeat:1,stagger:{each:.012,grid:[5,10],from:'start'}},11.8)}
+/* 4 PDF y avión */
+hojas(13.1,['#050d18','#d94f78','#f2b431'],'#s3','#s4');head('#s4',13.1);
+{const s=$('#s4');const cl=E(`<div class="a" id="cl" style="left:130px;top:650px;width:820px;height:900px;overflow:hidden"></div>`),pa=E(`<div class="a" id="pa" style="left:50px;top:0;width:700px;height:820px;background:#fff;padding:50px;box-shadow:0 0 0 3px #e7c876"><div style="display:flex;justify-content:space-between;align-items:center"><div style="background:#d94f78;color:#fff;font:850 60px/110px BC;width:230px;text-align:center;border-radius:20px">TU LOGO</div><div style="text-align:right;font:700 32px/1.3 Inter">Cotización<br><span style="color:#c41b0c">Folio 00128</span></div></div><div style="height:4px;background:#2a1604;margin:36px 0 22px"></div><div class="fila" style="font-size:36px;line-height:74px"><span>100 playeras con logo</span><b>$8,500</b></div><div class="fila" style="font-size:36px;line-height:74px"><span>Descuento 10%</span><b>−$850</b></div><div class="fila" style="font-size:36px;line-height:74px"><span>IVA 16%</span><b>$1,224</b></div><div style="background:#ff5a1f;color:#fff;border-radius:20px;margin-top:34px;padding:0 34px;display:flex;justify-content:space-between;font:800 104px/150px BC"><span>Total</span><span>$8,874</span></div></div>`);cl.append(pa);s.append(cl);
+ const im=E(`<div class="a" style="left:80px;top:590px;width:920px;height:120px;background:#2a1604;border-radius:36px;box-shadow:${ext(20,'#8a5a05')}"><i class="a" style="left:60px;right:60px;top:52px;height:18px;background:#000;border-radius:9px"></i><i class="a" id="luz" style="right:34px;top:22px;width:24px;height:24px;border-radius:50%;background:#5fe08f"></i></div>`);s.insertBefore(im,cl);T.from(im,{y:-1000,duration:.5,ease:'bounce.out'},13.5);T.to('#luz',{opacity:.1,duration:.1,yoyo:true,repeat:11},14);
+ T.fromTo(pa,{y:-830},{y:0,duration:1.35,ease:'steps(14)'},14.05);
+ T.to(pa,{rotationY:0,scaleX:.12,scaleY:.3,duration:.3,ease:'power2.in'},16.35);T.set(cl,{autoAlpha:0},16.65);
+ const av=E(`<svg class="a" id="av" style="left:340px;top:880px;overflow:visible" width="400" height="330" viewBox="0 0 400 330"><path d="M0 150L400 0 250 330 170 215Z" fill="#fff"/><path d="M170 215L400 0 120 185Z" fill="#e4d6bd"/><path d="M170 215L185 320 225 262Z" fill="#c9b48c"/></svg>`);s.append(av);
+ T.fromTo(av,{scale:0,autoAlpha:0,rotation:-40},{scale:1,autoAlpha:1,rotation:0,duration:.28,ease:'back.out(2)'},16.6);T.to(av,{x:-90,y:70,rotation:-8,duration:.3,ease:'sine.inOut'},16.9);T.to(av,{x:1000,y:-900,scale:.7,rotation:10,duration:.55,ease:'power2.in'},17.2);
+ const m=E(`<div class="gl" style="left:80px;top:850px;width:900px;font-size:74px;background:#fff;color:#2a1604;border-bottom-left-radius:8px;box-shadow:${ext(18,'#8a5a05')}">¡Qué rápido! ¿Cómo te pago?</div>`);s.append(m);T.from(m,{scale:0,transformOrigin:'0 100%',duration:.38,ease:'back.out(1.8)'},17.65)}
+/* 5 margen */
+hojas(19.2,['#8a5a05','#8fb9e0','#147a48'],'#s4','#s5');head('#s5',19.2);
+{const s=$('#s5');s.append(E(`<div class="a" id="pc" style="left:80px;top:590px;width:920px;text-align:center;font:850 440px/.9 BC;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:${ext(24,'#073b21')}">0%</div>`));
+ s.append(E(`<div class="a" style="left:80px;top:1130px;width:920px;height:74px;border-radius:37px;background:#073b21"><i class="a" id="ba" style="left:0;top:0;height:74px;width:74px;border-radius:37px;background:#f2b431"></i><i class="a" id="bo" style="left:-18px;top:-23px;width:120px;height:120px;border-radius:50%;background:#fff;box-shadow:${ext(12,'#052a17')}"></i></div>`));
+ const o={v:0};T.to(o,{v:15,duration:1,ease:'power2.in',onUpdate:()=>$('#pc').textContent=Math.round(o.v)+'%'},20.1);
+ T.to('#bo',{x:500,duration:1,ease:'power2.in'},20.1);T.to('#ba',{width:560,duration:1,ease:'power2.in'},20.1);
+ const mu=E(`<div class="a" style="left:690px;top:1010px;width:90px;height:310px;border-radius:20px;background:#c41b0c;border:7px solid #fff"></div>`);s.append(mu);T.from(mu,{y:-1500,duration:.3,ease:'power3.in'},20.72);
+ T.to('#bo',{x:440,duration:.1,ease:'power2.out'},21.1);T.to('#bo',{x:500,duration:.1,yoyo:true,repeat:5},21.2);T.to(mu,{x:12,duration:.06,yoyo:true,repeat:9},21.1);T.to('#pc',{color:'#ffd9d2',scale:1.1,duration:.12,yoyo:true,repeat:3},21.1);
+ const l=E(`<div class="a" style="left:110px;top:985px;width:400px;white-space:nowrap;background:#c41b0c;color:#fff;border:7px solid #fff;border-radius:22px;text-align:center;font:800 92px/108px BC">Hasta aquí</div>`);s.append(l);T.from(l,{scale:3,autoAlpha:0,rotation:15,duration:.26,ease:'power3.in'},21.45);T.to(l,{rotation:-5,duration:.08},21.72)}
+/* 6 precio */
+hojas(23.4,['#073b21','#ff5a1f','#fff3e6'],'#s5','#s6');head('#s6',23.4);
+{const s=$('#s6');const c=E(`<div class="a" style="left:80px;top:580px;width:905px;height:440px;border-radius:36px;background:#ff5a1f;color:#fff;padding:40px 52px;box-shadow:${ext(28,'#7d2207')}"><div style="font:700 52px Inter;letter-spacing:-.02em">Cotizador a la medida</div><div id="pp" style="font:850 220px/1.08 BC;letter-spacing:-.015em">$10,000</div><div style="font:650 42px Inter;letter-spacing:-.025em">50% para empezar y 50% al entregar</div></div>`);s.append(c);T.from(c,{rotationX:-90,transformOrigin:'50% 0',transformPerspective:1400,duration:.55,ease:'back.out(1.4)'},24.1);
+ [['Página web sencilla','$1,500','#8fb9e0','#3d6286','#12263f'],['Arreglar un Excel','desde $150','#147a48','#073b21','#fff']].forEach(([a,b,k,d,t],i)=>{const e=E(`<div class="a" style="left:${80+i*462}px;top:1090px;width:432px;height:240px;border-radius:30px;background:${k};color:${t};padding:30px 32px;box-shadow:${ext(20,d)}"><div style="font:650 38px Inter;letter-spacing:-.03em;white-space:nowrap">${a}</div><div style="font:850 96px/1.2 BC;letter-spacing:-.01em;white-space:nowrap">${b}</div></div>`);s.append(e);T.from(e,{y:900,rotation:i?16:-16,duration:.5,ease:'back.out(1.2)'},24.8+i*.15)});
+ const p=E('<p class="a" style="left:80px;right:80px;top:1400px;font:650 46px/1.28 Inter;letter-spacing:-.02em">Te enseño una muestra funcionando antes del anticipo. Precio y fecha, por escrito.</p>');s.append(p);T.from(p,{y:40,autoAlpha:0,duration:.4},25.5)}
+/* 7 cierre */
+hojas(28,['#ff5a1f','#f2b431','#140805'],'#s6','#s7');
+{const lo=$('#logo');lo.style.cssText='position:absolute;left:240px;top:260px;width:600px;height:700px';[[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[1,2],[2,2],[0,3],[0,4]].forEach(([x,y],i)=>{const b=E(`<i class="a" style="left:${70+x*146}px;top:${y*136}px;width:128px;height:122px;border-radius:24px;background:linear-gradient(#fff,#ffe1d3);box-shadow:${ext(28,'#e0471a')}"></i>`);lo.append(b);T.from(b,{x:(i%2?1:-1)*1100,rotation:(R()-.5)*300,duration:.5,ease:'back.out(1.1)'},28.35+i*.05)});
+ const f=E(`<svg class="a" style="left:232px;top:440px;overflow:visible" width="310" height="190"><path d="M20 95H270M180 15L275 95L180 175" fill="none" stroke="#ff7a3c" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></svg>`);lo.append(f);T.from(f,{x:-170,scaleX:0,transformOrigin:'0 50%',autoAlpha:0,duration:.35,ease:'back.out(1.6)'},29.2);T.to(f,{x:26,duration:.25,yoyo:true,repeat:9,ease:'sine.inOut'},29.6);
+ const z=$('#fin');z.style.cssText='position:absolute;left:60px;right:60px;top:1010px;text-align:center';z.innerHTML=`<div class="z" style="font:850 176px/.9 BC;letter-spacing:-.015em">Mándame mensaje</div><div class="z" style="font:650 48px/1.25 Inter;margin:30px 0 44px;letter-spacing:-.02em">¿Cuántas cotizaciones<br>haces a la semana?</div><div class="z" style="display:inline-block;background:#ff5a1f;border-radius:26px;padding:26px 44px;font:750 52px Inter;letter-spacing:-.02em;box-shadow:${ext(18,'#7d2207')}">pyautosolutions.github.io</div>`;T.from('.z',{y:90,autoAlpha:0,duration:.45,ease:'power3.out',stagger:.14},29.3)}
+T.to({},{duration:.01},33);window.irA=t=>{T.seek(t,false)};
+</script></body></html>
